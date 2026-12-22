@@ -1,3 +1,5 @@
+import { assetPath } from "@/lib/paths";
+
 export interface ProjectFlowStep {
   label: string;
   detail: string;
@@ -80,7 +82,7 @@ export const portfolioData = {
     phone: "+91 79951 44917",
     linkedin: "https://www.linkedin.com/in/mutyala-murali-2a6386187",
     location: "Bengaluru, Karnataka, India",
-    resume: "/resume/mutyala-murali-resume.pdf",
+    resume: assetPath("/resume/mutyala-murali-resume.pdf"),
   },
   intro: {
     bio2: "At Renault Nissan I lead application security across about 5,000 repositories and built a custom AI triage system that removed about 50,000 false positives. I help teams embed security throughout the software development lifecycle, from source code and dependencies to containers and deployment pipelines. As a vibe coder, I also prototype and ship AI-assisted security tools rapidly using RAG, AI agents, and LLM workflows.",

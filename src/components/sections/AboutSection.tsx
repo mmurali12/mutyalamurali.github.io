@@ -5,6 +5,7 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import Image from "next/image";
 import { Award, Briefcase, Clock, FolderGit2 } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
+import { assetPath } from "@/lib/paths";
 
 export function AboutSection() {
   const portraitRef = useRef<HTMLDivElement>(null);
@@ -165,7 +166,7 @@ export function AboutSection() {
 
                 <div className="relative overflow-hidden w-[290px] sm:w-[350px] aspect-[4/5] bg-[radial-gradient(circle_at_50%_28%,#1e293b_0%,#0f172a_58%,#0b1120_100%)] rounded-sm">
                   <Image
-                    src="/images/murali-portrait.webp"
+                    src={assetPath("/images/murali-portrait.webp")}
                     alt="Mutyala Murali"
                     width={662}
                     height={773}

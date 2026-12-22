@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { HeroAmbience } from "@/components/HeroAmbience";
 import { portfolioData } from "@/data/portfolio";
+import { assetPath } from "@/lib/paths";
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -50,8 +51,8 @@ export function HeroSection() {
         <div className="relative h-full w-full flex items-end justify-center lg:w-auto lg:h-[94vh] lg:mt-auto lg:[mask-image:radial-gradient(ellipse_60%_76%_at_50%_48%,black_34%,rgba(0,0,0,0.68)_58%,transparent_90%)]">
           <video
             ref={videoRef}
-            src="/videos/hero.mp4"
-            poster="/images/murali-hero.webp"
+            src={assetPath("/videos/hero.mp4")}
+            poster={assetPath("/images/murali-hero.webp")}
             autoPlay
             loop
             muted

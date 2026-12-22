@@ -35,6 +35,9 @@ jobs:
         run: npm install --package-lock=false --registry=https://registry.npmjs.org/
 
       - name: Build website
+        env:
+          NEXT_PUBLIC_BASE_PATH: /mutyalamurali.github.io
+          NEXT_PUBLIC_SITE_URL: https://mmurali12.github.io
         run: npm run build
 
       - name: Disable Jekyll
