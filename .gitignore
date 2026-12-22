@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+
+# Next.js build output (dev and production)
+/.next
+/.next-dev
+/out
+
+# env files
+.env*
+!.env.example
+
+# logs and misc
+npm-debug.log*
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  /* Desktop nav needs ~1100px of free width with the logo; keep in sync with MENU_QUERY in Navbar.tsx */
+  --breakpoint-menu: 1180px;
+
+  /* 70% Obsidian Slate | 20% Security Emerald | 10% Metallic Gold */
+  --color-canvas: #0b1120;
+  --color-panel: #0f172a;
+  --color-surface: #111a2e;
+  --color-card: #141f35;
+  --color-raised: #1b2842;
+
+  /* Accents */
+  --color-gold: #d4af37;
+  --color-emerald: #10b981;
+  --color-emerald-bright: #34d399;
+  --color-bronze: #b89b5e;
+  --color-edge: #334155;
+
+  /* Text ladder: Soft White -> Crisp Slate -> Muted Slate */
+  --color-ivory: #f1f5f9;
+  --color-champagne: #f3dbb3;
+  --color-cream: #e2e8f0;
+  --color-fog: #cbd5e1;
+  --color-soft: #94a3b8;
+  --color-muted: #94a3b8;
+
+  /* Form feedback */
+  --color-success: #10b981;
+  --color-danger: #f87171;
+}
+
+@layer base {
+  :root {
+    --font-display: Impact, "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+    --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-script: "Segoe Script", "Brush Script MT", Georgia, cursive;
+    --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background-color: #0b1120;
+    color: #f1f5f9;
+  }
+
+  body {
+    background-color: #0b1120;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #10b981;
+    color: #0b1120;
+  }
+
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.cinema-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+@keyframes goldPulse {
+  0%, 100% { transform: scale(1); opacity: 0.08; }
+  50% { transform: scale(1.18); opacity: 0.16; }
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 9s ease-in-out infinite;
+}
+
+@keyframes slowSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 36s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.gold-card {
+  background: linear-gradient(155deg, rgba(20, 31, 53, 0.92), rgba(11, 17, 32, 0.96));
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 20px 55px rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(16px);
+  transition: border-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+}
+
+.gold-card-hover:hover {
+  border-color: rgba(16, 185, 129, 0.75);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 65px rgba(2, 6, 23, 0.85), 0 0 28px rgba(16, 185, 129, 0.22);
+}
+
+@keyframes dustRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: var(--dust-o, 0.6); }
+  85% { opacity: var(--dust-o, 0.6); }
+  100% { transform: translate3d(var(--dust-x, 0px), -78vh, 0); opacity: 0; }
+}
+
+.hero-dust {
+  animation-name: dustRise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroBeam {
+  0%, 12% { transform: translateX(-60vw) skewX(-18deg); opacity: 0; }
+  30% { opacity: 1; }
+  60% { opacity: 1; }
+  78%, 100% { transform: translateX(120vw) skewX(-18deg); opacity: 0; }
+}
+
+.hero-beam {
+  left: 0;
+  animation: heroBeam 16s ease-in-out infinite;
+}
+
+/* Architecture Lab rail with a Security Emerald light that travels along it */
+.lab-rail {
+  background: rgba(51, 65, 85, 0.65);
+  overflow: hidden;
+}
+
+.lab-rail::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 18%;
+  background: linear-gradient(90deg, transparent, #10b981, #34d399, transparent);
+  animation: labFlow 5.5s linear infinite;
+}
+
+@keyframes labFlow {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(640%); }
+}
+
+/* Custom gold cursor: native cursor is hidden only while the custom one is active */
+html.custom-cursor,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+html.custom-cursor input,
+html.custom-cursor textarea,
+html.custom-cursor select {
+  cursor: text !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-gold-pulse, .animate-slow-spin, .animate-marquee { animation: none; }
+  .hero-dust, .hero-beam { animation: none; display: none; }
+  .lab-rail::after { animation: none; display: none; }
+  .gold-card-hover:hover { transform: none; }
+}
